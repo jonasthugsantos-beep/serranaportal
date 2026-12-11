@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Send, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Send, X } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 
 interface FloatingPortalActionsProps {
@@ -45,6 +45,12 @@ const WhatsAppOfficialIcon: React.FC<{ className?: string }> = ({ className = 'w
   </svg>
 );
 
+const FacebookOfficialIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+  </svg>
+);
+
 const QUICK_PROMPTS = [
   'Falar no WhatsApp',
   'Instagram e Redes Sociais',
@@ -78,6 +84,16 @@ export const FloatingPortalActions: React.FC<FloatingPortalActionsProps> = ({ on
 
   const instagramHandle = useMemo(() => {
     const found = state.socialLinks.find((s) => s.platform === 'instagram' && s.active);
+    return found?.handle || '@folhaserranatv';
+  }, [state.socialLinks]);
+
+  const facebookLink = useMemo(() => {
+    const found = state.socialLinks.find((s) => s.platform === 'facebook' && s.active);
+    return found?.url || 'https://www.facebook.com/folhaserranatv';
+  }, [state.socialLinks]);
+
+  const facebookHandle = useMemo(() => {
+    const found = state.socialLinks.find((s) => s.platform === 'facebook' && s.active);
     return found?.handle || '@folhaserranatv';
   }, [state.socialLinks]);
 
@@ -383,6 +399,20 @@ export const FloatingPortalActions: React.FC<FloatingPortalActionsProps> = ({ on
             transition={{ duration: 0.18 }}
             className="fixed right-3 sm:right-5 bottom-[64px] z-40 flex flex-col items-end gap-2.5 no-print pointer-events-none"
           >
+            {/* Back to Top Floating Button */}
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Voltar ao topo da página"
+              title="Voltar ao topo"
+              className="pointer-events-auto group relative w-10 h-10 rounded-full flex items-center justify-center text-white bg-[#006a4f] hover:bg-[#205d39] shadow-lg ring-1 ring-black/10 hover:scale-105 active:scale-95 transition-transform duration-150"
+            >
+              <ArrowUp className="w-4 h-4" />
+              <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-full mr-2.5 px-2.5 py-1 rounded-md bg-[#222222] text-white text-[11px] font-semibold whitespace-nowrap shadow-md">
+                Voltar ao Topo
+              </span>
+            </button>
+
             {/* Official Instagram Floating Button */}
             <a
               href={instagramLink}
@@ -395,6 +425,21 @@ export const FloatingPortalActions: React.FC<FloatingPortalActionsProps> = ({ on
               <InstagramOfficialIcon className="w-5 h-5" />
               <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-full mr-2.5 px-2.5 py-1 rounded-md bg-[#222222] text-white text-[11px] font-semibold whitespace-nowrap shadow-md">
                 Instagram {instagramHandle}
+              </span>
+            </a>
+
+            {/* Official Facebook Floating Button */}
+            <a
+              href={facebookLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Facebook oficial ${facebookHandle}`}
+              title={`Facebook ${facebookHandle}`}
+              className="pointer-events-auto group relative w-11 h-11 rounded-full flex items-center justify-center text-white bg-[#1877F2] hover:bg-[#166fe5] shadow-lg ring-1 ring-black/10 hover:scale-105 active:scale-95 transition-transform duration-150"
+            >
+              <FacebookOfficialIcon className="w-5 h-5" />
+              <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-full mr-2.5 px-2.5 py-1 rounded-md bg-[#222222] text-white text-[11px] font-semibold whitespace-nowrap shadow-md">
+                Facebook {facebookHandle}
               </span>
             </a>
 
